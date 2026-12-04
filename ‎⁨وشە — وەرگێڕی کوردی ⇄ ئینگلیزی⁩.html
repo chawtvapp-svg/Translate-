@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>وشە — وەرگێڕی کوردی ⇄ ئینگلیزی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1b2430;--mute:#6b7585;--line:#e4ded3;--a:#0e8f6a;--b:#e8b020;--r:#d6382f;--btn-ink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#19212b;--ink:#eef1f5;--mute:#93a0b2;--line:#2a3441}}
+:root[data-theme="dark"]{--bg:#10151c;--card:#19212b;--ink:#eef1f5;--mute:#93a0b2;--line:#2a3441}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn','Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:8px 0 22px}
+header svg{width:112px;height:112px;filter:drop-shadow(0 8px 18px rgba(14,143,106,.28))}
+h1{margin:0;font-size:34px;font-weight:800;letter-spacing:0}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.modes{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:12px}
+.modes .lang{flex:1;text-align:center;font-weight:600;padding:8px;border-radius:10px}
+.swap{border:0;background:linear-gradient(135deg,var(--a),#12b886);color:var(--btn-ink);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+textarea{width:100%;min-height:140px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:18px;resize:vertical;outline:none}
+.out{min-height:140px;font-size:18px;white-space:pre-wrap;word-break:break-word}
+.out.ph{color:var(--mute)}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:6px}
+.go{flex:1;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:17px;background:linear-gradient(135deg,var(--a),#12b886);color:var(--btn-ink);cursor:pointer}
+.go:disabled{opacity:.6}
+.sm{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.note{color:var(--mute);font-size:12.5px;text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg viewBox="0 0 200 200" role="img" aria-label="لۆگۆی وشە">
+<defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12b886"/><stop offset="1" stop-color="#075e47"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd34d"/><stop offset="1" stop-color="#e59a0e"/></linearGradient>
+</defs>
+<circle cx="100" cy="100" r="94" fill="url(#g1)"/>
+<circle cx="100" cy="100" r="86" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+<g id="rays" fill="url(#g2)"></g>
+<circle cx="100" cy="78" r="26" fill="url(#g2)"/>
+<path d="M44 124h112a14 14 0 0 1 14 14v6a14 14 0 0 1-14 14H88l-22 16v-16H44a14 14 0 0 1-14-14v-6a14 14 0 0 1 14-14z" fill="#fff"/>
+<text x="64" y="151" font-family="Vazirmatn,Tahoma,sans-serif" font-weight="800" font-size="22" fill="#0a6e52" text-anchor="middle">ک</text>
+<text x="136" y="151" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#d6382f" text-anchor="middle">A</text>
+<path d="M92 142h16M104 137l5 5-5 5" stroke="#e59a0e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<h1>وشە</h1>
+<p class="sub">وەرگێڕی کوردی ⇄ ئینگلیزی · Kurdish ⇄ English</p>
+</header>
+
+<div class="modes">
+<div class="lang" id="from">کوردی</div>
+<button class="swap" id="swap" aria-label="گۆڕینی ئاڕاستە">⇄</button>
+<div class="lang" id="to">English</div>
+</div>
+
+<div class="box">
+<textarea id="src" placeholder="دەقەکەت لێرە بنووسە…"></textarea>
+<div class="row"><button class="sm" id="clear">پاککردنەوە</button><span class="sub" id="cnt">0</span></div>
+</div>
+
+<button class="go" id="go">وەرگێڕان</button>
+
+<div class="box" style="margin-top:12px">
+<div class="out ph" id="out">وەرگێڕانەکە لێرە دەردەکەوێت</div>
+<div class="row"><span></span><button class="sm" id="copy">کۆپی</button></div>
+</div>
+<p class="note">وەرگێڕان بە وردی و بەپێی ماناکەی خۆی دەکرێت، بەبێ زیادکردن یان لابردن.</p>
+</div>
+
+<script>
+(function(){
+var ns='http://www.w3.org/2000/svg',g=document.getElementById('rays');
+for(var i=0;i<21;i++){var a=i*360/21;var p=document.createElementNS(ns,'path');
+p.setAttribute('d','M100 36l4 -14l-8 0z');p.setAttribute('transform','rotate('+a+' 100 78) translate(0 -2)');g.appendChild(p);}
+var ku2en=true,src=document.getElementById('src'),out=document.getElementById('out'),go=document.getElementById('go');
+function labels(){document.getElementById('from').textContent=ku2en?'کوردی':'English';document.getElementById('to').textContent=ku2en?'English':'کوردی';
+src.dir=ku2en?'rtl':'ltr';out.dir=ku2en?'ltr':'rtl';src.placeholder=ku2en?'دەقەکەت لێرە بنووسە…':'Type your text here…';}
+labels();
+document.getElementById('swap').onclick=function(){ku2en=!ku2en;var t=out.classList.contains('ph')?'':out.textContent;if(t){src.value=t;}out.textContent='وەرگێڕانەکە لێرە دەردەکەوێت';out.classList.add('ph');labels();cnt();};
+function cnt(){document.getElementById('cnt').textContent=src.value.length;}
+src.oninput=cnt;
+document.getElementById('clear').onclick=function(){src.value='';cnt();out.textContent='وەرگێڕانەکە لێرە دەردەکەوێت';out.classList.add('ph');};
+document.getElementById('copy').onclick=function(){if(out.classList.contains('ph'))return;try{navigator.clipboard.writeText(out.textContent);}catch(e){}};
+go.onclick=async function(){
+var t=src.value.trim();if(!t)return;
+go.disabled=true;out.classList.remove('ph');out.textContent='…';
+try{
+var sample=await claude.use('sample');
+if(!sample){out.textContent='ئەم تایبەتمەندییە لێرە بەردەست نییە.';go.disabled=false;return;}
+var prompt=(ku2en
+?'You are a professional Kurdish (Sorani) to English translator. Translate the text below into natural, accurate English. Preserve the exact meaning, tone, register, names, numbers and formatting. Do not add, omit, explain or comment. Output ONLY the translation.'
+:'تۆ وەرگێڕێکی پیشەگەری ئینگلیزی بۆ کوردی (سۆرانی)یت. دەقی خوارەوە وەربگێڕە بۆ کوردییەکی سۆرانیی ڕەسەن و ڕەوان بە شێوازی ستانداردی نووسین. مانا، ڕەوشت، ناوەکان، ژمارەکان و شێوازی دەقەکە بە تەواوی بپارێزە. هیچ شتێک زیاد مەکە و مەیبڕە و ڕوونکردنەوە مەدە. تەنها وەرگێڕانەکە بنووسە.')
++'\n\nText:\n'+t;
+var r=await sample(prompt,{modelTier:'complex',onText:function(x){out.textContent=x.text;}});
+out.textContent=r.text.trim();
+}catch(e){out.textContent='هەڵەیەک ڕوویدا، تکایە دووبارە هەوڵ بدەوە.';}
+go.disabled=false;};
+})();
+</script>
+</body>
+</html>
