@@ -84,21 +84,28 @@ labels();
 document.getElementById('swap').onclick=function(){ku2en=!ku2en;var t=out.classList.contains('ph')?'':out.textContent;if(t){src.value=t;}out.textContent='وەرگێڕانەکە لێرە دەردەکەوێت';out.classList.add('ph');labels();cnt();};
 function cnt(){document.getElementById('cnt').textContent=src.value.length;}
 src.oninput=cnt;
+try{var lg=document.querySelector('header svg').cloneNode(true);lg.setAttribute('xmlns',ns);lg.setAttribute('width','256');lg.setAttribute('height','256');var u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(lg));['icon','apple-touch-icon'].forEach(function(r){var l=document.createElement('link');l.rel=r;if(r==='icon')l.type='image/svg+xml';l.href=u;document.head.appendChild(l);});}catch(e){}
 document.getElementById('clear').onclick=function(){src.value='';cnt();out.textContent='وەرگێڕانەکە لێرە دەردەکەوێت';out.classList.add('ph');};
 document.getElementById('copy').onclick=function(){if(out.classList.contains('ph'))return;try{navigator.clipboard.writeText(out.textContent);}catch(e){}};
 go.onclick=async function(){
 var t=src.value.trim();if(!t)return;
 go.disabled=true;out.classList.remove('ph');out.textContent='…';
 try{
+if(typeof claude==='undefined'){out.textContent='ئەم لاپەڕەیە دەبێت لەناو ئەپی Claude بکرێتەوە، نەک لە براوزەری ئاسایی.';go.disabled=false;return;}
 var sample=await claude.use('sample');
-if(!sample){out.textContent='ئەم تایبەتمەندییە لێرە بەردەست نییە.';go.disabled=false;return;}
+if(!sample){out.textContent='ئەم تایبەتمەندییە لێرە بەردەست نییە. لاپەڕەکە لەناو Claude بکەرەوە و دووبارە هەوڵ بدەوە.';go.disabled=false;return;}
 var prompt=(ku2en
 ?'You are a professional Kurdish (Sorani) to English translator. Translate the text below into natural, accurate English. Preserve the exact meaning, tone, register, names, numbers and formatting. Do not add, omit, explain or comment. Output ONLY the translation.'
 :'تۆ وەرگێڕێکی پیشەگەری ئینگلیزی بۆ کوردی (سۆرانی)یت. دەقی خوارەوە وەربگێڕە بۆ کوردییەکی سۆرانیی ڕەسەن و ڕەوان بە شێوازی ستانداردی نووسین. مانا، ڕەوشت، ناوەکان، ژمارەکان و شێوازی دەقەکە بە تەواوی بپارێزە. هیچ شتێک زیاد مەکە و مەیبڕە و ڕوونکردنەوە مەدە. تەنها وەرگێڕانەکە بنووسە.')
 +'\n\nText:\n'+t;
-var r=await sample(prompt,{modelTier:'complex',onText:function(x){out.textContent=x.text;}});
+out.textContent='خەریکی وەرگێڕانە…';
+var r=await sample(prompt,{modelTier:'default',cache:false,onText:function(x){out.textContent=x.text;}});
 out.textContent=r.text.trim();
-}catch(e){out.textContent='هەڵەیەک ڕوویدا، تکایە دووبارە هەوڵ بدەوە.';}
+}catch(e){var c=(e&&e.code)||'';
+if(e&&e.text){out.textContent=e.text;}
+else if(c==='not_granted'){out.textContent='دەبێت ڕێگە بدەیت کە Claude بەکاربهێنرێت. دووبارە دوگمەی وەرگێڕان بدە و «Allow» هەڵبژێرە.';}
+else if(c==='rate_limited'){out.textContent='زۆر داواکاری کرا، چەند چرکەیەک چاوەڕێ بکە و دووبارە هەوڵ بدەوە.';}
+else{out.textContent='هەڵەیەک ڕوویدا'+(c?' ('+c+')':'')+'، تکایە دووبارە هەوڵ بدەوە.';}}
 go.disabled=false;};
 })();
 </script>
