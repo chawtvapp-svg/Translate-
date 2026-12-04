@@ -6,28 +6,29 @@
 <title>وشە — وەرگێڕی کوردی ⇄ ئینگلیزی</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f3ee;--card:#fff;--ink:#1b2430;--mute:#6b7585;--line:#e4ded3;--a:#0e8f6a;--b:#e8b020;--r:#d6382f;--btn-ink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#19212b;--ink:#eef1f5;--mute:#93a0b2;--line:#2a3441}}
-:root[data-theme="dark"]{--bg:#10151c;--card:#19212b;--ink:#eef1f5;--mute:#93a0b2;--line:#2a3441}
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1b2430;--mute:#6b7585;--line:#e4ded3;--a:#0e8f6a;--btn-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212b;--ink:#eef1f5;--mute:#93a0b2;--line:#2a3441}}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn','Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif;line-height:1.7}
 .wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
 header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:8px 0 22px}
 header svg{width:112px;height:112px;filter:drop-shadow(0 8px 18px rgba(14,143,106,.28))}
-h1{margin:0;font-size:34px;font-weight:800;letter-spacing:0}
+h1{margin:0;font-size:34px;font-weight:800}
 .sub{color:var(--mute);font-size:14px;margin:0}
 .modes{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:12px}
-.modes .lang{flex:1;text-align:center;font-weight:600;padding:8px;border-radius:10px}
+.modes .lang{flex:1;text-align:center;font-weight:600;padding:8px}
 .swap{border:0;background:linear-gradient(135deg,var(--a),#12b886);color:var(--btn-ink);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
-textarea{width:100%;min-height:140px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:18px;resize:vertical;outline:none}
+textarea,input{width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:18px;outline:none}
+textarea{min-height:140px;resize:vertical}
+input{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:14px;direction:ltr;margin:8px 0}
 .out{min-height:140px;font-size:18px;white-space:pre-wrap;word-break:break-word}
 .out.ph{color:var(--mute)}
 .row{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:6px}
-.go{flex:1;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:17px;background:linear-gradient(135deg,var(--a),#12b886);color:var(--btn-ink);cursor:pointer}
+.go{width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:17px;background:linear-gradient(135deg,var(--a),#12b886);color:var(--btn-ink);cursor:pointer}
 .go:disabled{opacity:.6}
 .sm{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+details summary{cursor:pointer;color:var(--mute);font-size:14px}
 .note{color:var(--mute);font-size:12.5px;text-align:center;margin-top:14px}
 </style>
 </head>
@@ -51,6 +52,14 @@ textarea{width:100%;min-height:140px;border:0;background:transparent;color:var(-
 <h1>وشە</h1>
 <p class="sub">وەرگێڕی کوردی ⇄ ئینگلیزی · Kurdish ⇄ English</p>
 </header>
+
+<div class="box">
+<details id="kd">
+<summary>🔑 API key (تەنها یەکجار)</summary>
+<input id="key" type="password" placeholder="sk-ant-...">
+<button class="sm" id="savekey">پاشەکەوتکردن</button>
+</details>
+</div>
 
 <div class="modes">
 <div class="lang" id="from">کوردی</div>
@@ -77,35 +86,37 @@ textarea{width:100%;min-height:140px;border:0;background:transparent;color:var(-
 var ns='http://www.w3.org/2000/svg',g=document.getElementById('rays');
 for(var i=0;i<21;i++){var a=i*360/21;var p=document.createElementNS(ns,'path');
 p.setAttribute('d','M100 36l4 -14l-8 0z');p.setAttribute('transform','rotate('+a+' 100 78) translate(0 -2)');g.appendChild(p);}
-var ku2en=true,src=document.getElementById('src'),out=document.getElementById('out'),go=document.getElementById('go');
+var PH='وەرگێڕانەکە لێرە دەردەکەوێت';
+var ku2en=true,src=document.getElementById('src'),out=document.getElementById('out'),go=document.getElementById('go'),keyEl=document.getElementById('key');
+function getKey(){try{return localStorage.getItem('wishe_key')||'';}catch(e){return '';}}
+if(getKey()){keyEl.value=getKey();}else{document.getElementById('kd').open=true;}
+document.getElementById('savekey').onclick=function(){try{localStorage.setItem('wishe_key',keyEl.value.trim());}catch(e){}document.getElementById('kd').open=false;};
 function labels(){document.getElementById('from').textContent=ku2en?'کوردی':'English';document.getElementById('to').textContent=ku2en?'English':'کوردی';
 src.dir=ku2en?'rtl':'ltr';out.dir=ku2en?'ltr':'rtl';src.placeholder=ku2en?'دەقەکەت لێرە بنووسە…':'Type your text here…';}
 labels();
-document.getElementById('swap').onclick=function(){ku2en=!ku2en;var t=out.classList.contains('ph')?'':out.textContent;if(t){src.value=t;}out.textContent='وەرگێڕانەکە لێرە دەردەکەوێت';out.classList.add('ph');labels();cnt();};
 function cnt(){document.getElementById('cnt').textContent=src.value.length;}
 src.oninput=cnt;
-try{var lg=document.querySelector('header svg').cloneNode(true);lg.setAttribute('xmlns',ns);lg.setAttribute('width','256');lg.setAttribute('height','256');var u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(lg));['icon','apple-touch-icon'].forEach(function(r){var l=document.createElement('link');l.rel=r;if(r==='icon')l.type='image/svg+xml';l.href=u;document.head.appendChild(l);});}catch(e){}
-document.getElementById('clear').onclick=function(){src.value='';cnt();out.textContent='وەرگێڕانەکە لێرە دەردەکەوێت';out.classList.add('ph');};
+document.getElementById('swap').onclick=function(){ku2en=!ku2en;var t=out.classList.contains('ph')?'':out.textContent;if(t){src.value=t;}out.textContent=PH;out.classList.add('ph');labels();cnt();};
+document.getElementById('clear').onclick=function(){src.value='';cnt();out.textContent=PH;out.classList.add('ph');};
 document.getElementById('copy').onclick=function(){if(out.classList.contains('ph'))return;try{navigator.clipboard.writeText(out.textContent);}catch(e){}};
+try{var lg=document.querySelector('header svg').cloneNode(true);lg.setAttribute('xmlns',ns);lg.setAttribute('width','256');lg.setAttribute('height','256');var u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(lg));['icon','apple-touch-icon'].forEach(function(r){var l=document.createElement('link');l.rel=r;if(r==='icon')l.type='image/svg+xml';l.href=u;document.head.appendChild(l);});}catch(e){}
+
 go.onclick=async function(){
 var t=src.value.trim();if(!t)return;
-go.disabled=true;out.classList.remove('ph');out.textContent='…';
+var key=getKey();
+if(!key){document.getElementById('kd').open=true;out.classList.remove('ph');out.textContent='سەرەتا API key بنووسە.';return;}
+go.disabled=true;out.classList.remove('ph');out.textContent='خەریکی وەرگێڕانە…';
+var system=ku2en
+?'You are a professional Kurdish (Sorani) to English translator. Translate the user text into natural, accurate English. Preserve the exact meaning, tone, register, names, numbers and formatting. Do not add, omit, explain or comment. Output ONLY the translation.'
+:'You are a professional English to Kurdish (Sorani, Arabic script) translator. Translate the user text into natural, fluent, standard Sorani Kurdish. Preserve the exact meaning, tone, register, names, numbers and formatting. Do not add, omit, explain or comment. Output ONLY the translation.';
 try{
-if(typeof claude==='undefined'){out.textContent='ئەم لاپەڕەیە دەبێت لەناو ئەپی Claude بکرێتەوە، نەک لە براوزەری ئاسایی.';go.disabled=false;return;}
-var sample=await claude.use('sample');
-if(!sample){out.textContent='ئەم تایبەتمەندییە لێرە بەردەست نییە. لاپەڕەکە لەناو Claude بکەرەوە و دووبارە هەوڵ بدەوە.';go.disabled=false;return;}
-var prompt=(ku2en
-?'You are a professional Kurdish (Sorani) to English translator. Translate the text below into natural, accurate English. Preserve the exact meaning, tone, register, names, numbers and formatting. Do not add, omit, explain or comment. Output ONLY the translation.'
-:'تۆ وەرگێڕێکی پیشەگەری ئینگلیزی بۆ کوردی (سۆرانی)یت. دەقی خوارەوە وەربگێڕە بۆ کوردییەکی سۆرانیی ڕەسەن و ڕەوان بە شێوازی ستانداردی نووسین. مانا، ڕەوشت، ناوەکان، ژمارەکان و شێوازی دەقەکە بە تەواوی بپارێزە. هیچ شتێک زیاد مەکە و مەیبڕە و ڕوونکردنەوە مەدە. تەنها وەرگێڕانەکە بنووسە.')
-+'\n\nText:\n'+t;
-out.textContent='خەریکی وەرگێڕانە…';
-var r=await sample(prompt,{modelTier:'default',cache:false,onText:function(x){out.textContent=x.text;}});
-out.textContent=r.text.trim();
-}catch(e){var c=(e&&e.code)||'';
-if(e&&e.text){out.textContent=e.text;}
-else if(c==='not_granted'){out.textContent='دەبێت ڕێگە بدەیت کە Claude بەکاربهێنرێت. دووبارە دوگمەی وەرگێڕان بدە و «Allow» هەڵبژێرە.';}
-else if(c==='rate_limited'){out.textContent='زۆر داواکاری کرا، چەند چرکەیەک چاوەڕێ بکە و دووبارە هەوڵ بدەوە.';}
-else{out.textContent='هەڵەیەک ڕوویدا'+(c?' ('+c+')':'')+'، تکایە دووبارە هەوڵ بدەوە.';}}
+var res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:4000,system:system,messages:[{role:'user',content:t}]})});
+var d=await res.json();
+if(!res.ok){out.textContent='هەڵە: '+((d.error&&d.error.message)||res.status);}
+else{out.textContent=d.content.map(function(c){return c.text||'';}).join('').trim();}
+}catch(e){out.textContent='پەیوەندی بە ئینتەرنێتەوە نییە یان هەڵەیەک ڕوویدا.';}
 go.disabled=false;};
 })();
 </script>
